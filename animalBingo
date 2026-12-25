@@ -1,0 +1,99 @@
+import { Clock, RotateCcw, Trophy } from 'lucide-react';
+import { RoundStatus } from '../data/animalBingoData';
+import { WinningLine } from '../utils/bingo';
+
+interface RoundOutcomeBannerProps {
+  roundStatus: RoundStatus;
+  winningLines: WinningLine[];
+  winCount: number;
+  onRestart: () => void;
+}
+
+export function RoundOutcomeBanner({
+  roundStatus,
+  winningLines,
+  winCount,
+  onRestart,
+}: RoundOutcomeBannerProps) {
+  if (roundStatus === 'PLAYING') {
+    return null;
+  }
+
+  if (roundStatus === 'BINGO') {
+    return (
+      <section
+        role="status"
+        aria-live="polite"
+        className="rounded-2xl border-2 border-[#C97306] bg-[#FEF4E2] px-4 py-4 text-[#14281D] sm:px-5 sm:py-5"
+      >
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#C97306] text-white">
+            <Trophy className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="font-display text-lg font-bold text-[#7A4400] sm:text-xl">
+              บิงโก! ยินดีด้วยคุณชนะรอบนี้
+            </h2>
+            <p className="mt-0.5 text-xs text-[#7A4400]/90 sm:text-sm">
+              เพิ่มยอดชนะ 1 ครั้งแล้ว (สะสม {winCount} ครั้ง) · ปิดการบันทึกคำตอบเพิ่มสำหรับรอบนี้
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 border-t border-[#C97306]/25 pt-3">
+          <p className="text-xs font-semibold text-[#7A4400]">
+            แนวที่ทำครบ ({winningLines.length} แนว)
+          </p>
+          <ul className="mt-1.5 space-y-1 text-sm font-medium text-[#14281D]">
+            {winningLines.map((line) => (
+              <li key={line.id} className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#C97306]" aria-hidden="true" />
+                <span>{line.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <button
+          type="button"
+          onClick={onRestart}
+          className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0D7A52] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#096141] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D7A52] focus-visible:ring-offset-2 active:scale-[0.98]"
+        >
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          <span>เริ่มรอบใหม่</span>
+        </button>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      role="status"
+      aria-live="polite"
+      className="rounded-2xl border-2 border-[#B91C1C]/70 bg-[#FEEAEA] px-4 py-4 text-[#14281D] sm:px-5 sm:py-5"
+    >
+      <div className="flex items-start gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B91C1C] text-white">
+          <Clock className="h-5 w-5" aria-hidden="true" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-display text-lg font-bold text-[#7F1D1D] sm:text-xl">
+            หมดเวลา — ไม่มีผู้ชนะในรอบนี้
+          </h2>
+          <p className="mt-0.5 text-xs text-[#7F1D1D]/90 sm:text-sm">
+            ครบ 2 นาทีแล้วก่อนจะบิงโก จึงไม่เพิ่มยอดชนะ (สะสม {winCount} ครั้ง) · ปิดการบันทึกคำตอบเพิ่มแล้ว
+          </p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={onRestart}
+        className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#14281D] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#1F3D2D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#14281D] focus-visible:ring-offset-2 active:scale-[0.98]"
+      >
+        <RotateCcw className="h-4 w-4" aria-hidden="true" />
+        <span>เริ่มรอบใหม่</span>
+      </button>
+    </section>
+  );
+}
